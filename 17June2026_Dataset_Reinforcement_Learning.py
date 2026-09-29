@@ -713,7 +713,6 @@ df_kh = spark.table("hive_metastore.default.kh_asset")
 
 # Collect kh_asset data to pandas for processing
 df_pd = df_kh.toPandas()
-
 print(f"Total rows loaded: {len(df_pd):,}")
 print(f"Columns: {list(df_pd.columns)}")
 
@@ -733,7 +732,6 @@ for col in df_pd.columns:
     if val is not None and str(val).strip():
         preview = str(val)[:100]
         print(f"  {col}: {preview}{'...' if len(str(val)) > 100 else ''}")
-
 # COMMAND ----------
 
 # ============================================================
